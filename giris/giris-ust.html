@@ -1,0 +1,35 @@
+<style>
+/* Giriş ekranı: parola doğru girilene kadar uygulama gizli kalır. */
+html.gl .app,html.gl #ov{display:none}
+#gk{display:none;position:fixed;inset:0;z-index:9999;place-items:center;padding:24px 16px;overflow:auto;background:radial-gradient(900px 520px at 50% -10%,var(--soft),transparent 70%),linear-gradient(180deg,var(--card),var(--bg))}
+html.gl #gk{display:grid}
+.gk-c{width:100%;max-width:392px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh2);padding:28px 28px 22px}
+.gk-l{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.18rem;letter-spacing:-.02em;margin-bottom:22px}
+.gk-l .ik{width:28px;height:28px;color:var(--rc2)}.gk-l b{color:var(--rc2)}
+.gk-c h1{margin:0 0 6px;font-size:1.32rem;letter-spacing:-.02em;line-height:1.25}
+.gk-c p{margin:0 0 20px;color:var(--mut);font-size:.9rem;line-height:1.5}
+.gk-c label{display:block;font-weight:600;font-size:.8rem;color:var(--ink2);margin-bottom:6px}
+.gk-f{position:relative}
+.gk-f .ik{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mut)}
+#gkp{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:0 14px 0 40px;font:600 1rem var(--f-m);letter-spacing:.12em;outline:none;transition:border-color .18s,box-shadow .18s}
+#gkp:focus{border-color:var(--rc);box-shadow:0 0 0 3px var(--soft)}
+#gkp.bad{border-color:var(--bad);box-shadow:0 0 0 3px var(--badb)}
+#gke{min-height:20px;margin:6px 0 8px;color:var(--bad);font-size:.8rem;font-weight:600}
+#gkb{width:100%;height:46px;border:0;border-radius:12px;background:var(--rc2);color:#fff;font-weight:700;font-size:.95rem;cursor:pointer;transition:filter .18s,transform .18s}
+#gkb:hover{filter:brightness(1.07)}#gkb:active{transform:translateY(1px)}
+.gk-b{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line2);color:var(--mut);font-size:.76rem}
+.gk-lg{display:flex;gap:4px}
+.gk-lg button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 8px;font:600 .72rem var(--f-m);color:var(--mut);cursor:pointer}
+.gk-lg button.on{background:var(--soft);border-color:var(--rc);color:var(--ink)}
+@media (max-width:480px){.gk-c{padding:22px 18px 18px}}
+</style>
+<script>try{if(localStorage.getItem('e360uz-g')!=='ff11264c0acff254f46697d79d27394328b521d649acc85fb719c610a8859c13')document.documentElement.classList.add('gl')}catch(e){document.documentElement.classList.add('gl')}</script>
+<div id="gk"><form class="gk-c" id="gkf" autocomplete="off">
+ <div class="gk-l"><svg class="ik" viewBox="0 0 24 24" data-i="event360"></svg><span>event<b>360</b> UZ</span></div>
+ <h1 id="gkt"></h1><p id="gks"></p>
+ <label for="gkp" id="gkl"></label>
+ <div class="gk-f"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="gkp" type="password" inputmode="numeric" autocomplete="current-password"></div>
+ <div id="gke" role="alert"></div>
+ <button id="gkb" type="submit"></button>
+ <div class="gk-b"><span id="gkn"></span><div class="gk-lg" id="gklg"></div></div>
+</form></div>
