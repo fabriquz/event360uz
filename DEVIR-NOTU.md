@@ -1,4 +1,17 @@
-# event360 UZ · Devir notu (UZ-v1 · 17.11.2026)
+# event360 UZ · Devir notu
+
+## Güncel durum (UZ-v35 · 07.12.2026)
+- Yayın (sürümler aynı adreste): https://claude.ai/artifact/U8g2RTYZf2k4CmZxa5LgjS (ekran için `#uz-ana`, `#uz-kiosk` gibi rota eklenir; 31 ekran, liste kaynakta `ROUTES`).
+- Güncel dosya: `event360-uz-v35.html`. Kaynak: `kaynak/uz.src.html` + `kaynak/ikonlar.json`; `python3 -I kaynak/build.py` → `event360-uz-<sürüm>.html`. Önceki kaynaklar `kaynak/uz.src.UZ-vN.html`.
+- Giriş: ekran içi ekip parolası (UZ-v34). Parola kullanıcıdadır; kodda yalnız SHA-256 özeti durur (`giris/`). Test ve ekran resmi için `localStorage['e360uz-g']` anahtarına o özet yazılır (`tarama/test/probe.js` bunu yapar).
+- Her konu kendi klasöründe yama olarak durur (`tutarlilik/`, `eslestirme/`, `simulasyon/`, `giris/`, `tarama/` …); her klasörde BENIOKU.md var.
+- UZ-v35 (`tarama/`): tüm ekranların taranıp düzeltilmesi. Çizim hatasında hata kartı, etkinlik silmede bağlı kayıtların temizliği ve geri alma, sayı sınırları, HTML temizliği, kiosk/mekân sonrası çökme, ana sayfa düzeni, boş alanlar, telefon taşmaları, dil boşlukları. Test betikleri `tarama/test/`.
+- Bekleyen: `sade/` yaması (sol menü 9 satır) kullanıcı onayı bekliyor. Hukuki görüş açık; yalnız örnek veri.
+- GitHub: depo herkese açık, Vercel `main` dalını yayınlar. PR açılmaz; `main`'e gönderim her seferinde kullanıcı onayı ister.
+- Yeni ekran yazarken: sayılar kayıtlardan hesaplanır (bkz. `tutarlilik/BENIOKU.md`); seçimler `<select>` (aramalı kutuya döner); silme işlemlerinde `toast(mesaj, geriAlFn)`; kayıt kimliğiyle tutulan tablolarda (RZ, DUTY) eksik satıra karşı `rzFix()` örneği.
+
+---
+Aşağısı ilk devir notudur (UZ-v1 · 17.11.2026); kararlar ve çalışma kuralları geçerlidir, paket içeriği ve menü eskidir.
 
 event360.ai iki ürüne ayrıldı:
 - **AI versiyonu:** ticaret müşavirlikleri için. Eski projede kalır, bu pakete dahil değildir.

@@ -1,0 +1,31 @@
+
+/* ================= UZ-v35: tarama ve düzeltme ================= */
+/* kart başlığı: yer yoksa düğmeler başlığın üstüne binmez, alt satıra iner */
+.ch{flex-wrap:wrap;row-gap:8px}.ch>div:first-child{flex:1 1 160px}
+/* liste satırı: dar kartta etiket ve düğme alt satıra iner, metnin üstüne binmez */
+@media (min-width:561px){.li{flex-wrap:wrap;row-gap:6px}.li>.t{flex:1 1 110px}}
+/* bildirim + Geri al */
+.toast{display:flex;align-items:center;gap:12px;max-width:min(92vw,460px)}
+.toast .tun{flex:none;border:1px solid color-mix(in srgb,currentColor 40%,transparent);background:transparent;color:inherit;border-radius:8px;padding:4px 10px;font:inherit;font-weight:700;cursor:pointer}
+.toast .tun:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
+.toast .tun:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+/* durum noktası */
+.sdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rc);margin-left:6px;vertical-align:middle}.sdot.ok{background:var(--ok)}.sdot.wr{background:var(--wr)}.sdot.bad{background:var(--bad)}.sdot.mu{background:var(--mut)}
+/* sponsor logo yeri düğmesi */
+.btn.spt{padding:3px 10px}.btn.spt:not(.p){color:var(--mut);box-shadow:none}
+/* gün akışı: kısa oturum tek satır */
+.akn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.akt{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+/* simülasyon: uzun seçenekli kutu telefonda sayfayı taşırmaz */
+.pzf select,.pzf input[type=text]{width:100%;min-width:0;max-width:100%}
+/* hata kartı */
+.verr{max-width:540px;margin:48px auto;text-align:center;padding:28px 24px}.verr .bx{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--wrb);color:var(--wr);margin:0 auto 12px}.verr h2{font-size:1.1rem;margin:0 0 6px}.verr p{color:var(--mut);font-size:.86rem;margin:0 0 16px;line-height:1.5}.verr .r{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+/* sınırına çekilen sayı alanı kısa süre vurgulanır */
+.nfx{animation:nfx 1s ease}@keyframes nfx{0%{box-shadow:0 0 0 3px var(--wr)}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.nfx{animation:none}}
+.modal .doc:focus{outline:none}
+/* telefon: dil düğmeleri kesilmez, yol satırında yalnız ekran adı kalır; kioska aktar bandında düğmeler alt satıra iner */
+.lang,.mb{flex:none}
+@media (max-width:560px){.cr0{display:none}.pbt{flex:1 1 100%!important}}
+.li .t .tag{white-space:normal}
+/* tutarı henüz olmayan etkinlik kartı */
+.evq{margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--bg2);border:1px dashed var(--line);color:var(--mut);font-size:.76rem}
