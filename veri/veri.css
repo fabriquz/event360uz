@@ -1,0 +1,13 @@
+/* UZ-v36: rehber kartları */
+.vr .ch{flex-wrap:wrap}
+.vrq{font:inherit;font-size:.8rem;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);width:170px;max-width:100%}
+.vrq:focus{outline:2px solid var(--rc);outline-offset:1px}
+.vrt td{font-size:.8rem;vertical-align:top}
+.vrt td.nw{white-space:nowrap}
+.vrt td.mn{font-family:var(--f-m);font-size:.74rem}
+.vrt tr[hidden]{display:none}
+.vrt td .pill{margin-right:6px}
+.vrt td small{display:block;color:var(--mut);font-size:.72rem}
+.vrt a{color:var(--rc);text-decoration:none;font-weight:600}
+.vrt a:hover{text-decoration:underline}
+.vr h2[id]{scroll-margin-top:96px}

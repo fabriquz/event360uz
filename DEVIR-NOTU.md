@@ -1,6 +1,10 @@
 # event360 UZ · Devir notu
 
-## Güncel durum (UZ-v35 · 07.12.2026)
+## Güncel durum (UZ-v36 · 22.12.2026)
+- UZ-v36 (`veri/`): örnek otel, restoran, salon, tren saati, giriş ücreti ve acil numaraların yerine açık kaynaklardan toplanan gerçek kayıtlar; 5 ekranda salt okunur rehber listeleri (80 firma, kuruluşlar, 2027 fuarları, 29 otel, 38 restoran, 32 salon, tren ve uçuş tarifesi, acil ve temsilcilikler). Fiyat, kapasite, blok oda, ekip ve katılımcı adları örnek kalır; kişi verisi yoktur. Ayrıntı `veri/BENIOKU.md`. Güncel dosya `event360-uz-v36.html`, önceki kaynak `kaynak/uz.src.UZ-v35.html`. Rehber kartına derin link: `#uz-evren~rehber-firma` (otel, rest, salon, tren, ucus, acil, kurum, fuar).
+- v36 22.12.2026'da kullanıcı onayıyla, PR açılmadan GitHub `main` dalına gönderildi.
+
+## Önceki durum (UZ-v35 · 07.12.2026)
 - Yayın (sürümler aynı adreste): https://claude.ai/artifact/U8g2RTYZf2k4CmZxa5LgjS (ekran için `#uz-ana`, `#uz-kiosk` gibi rota eklenir; 31 ekran, liste kaynakta `ROUTES`).
 - Güncel dosya: `event360-uz-v35.html`. Kaynak: `kaynak/uz.src.html` + `kaynak/ikonlar.json`; `python3 -I kaynak/build.py` → `event360-uz-<sürüm>.html`. Önceki kaynaklar `kaynak/uz.src.UZ-vN.html`.
 - Giriş: ekran içi ekip parolası (UZ-v34). Parola kullanıcıdadır; kodda yalnız SHA-256 özeti durur (`giris/`). Test ve ekran resmi için `localStorage['e360uz-g']` anahtarına o özet yazılır (`tarama/test/probe.js` bunu yapar).
