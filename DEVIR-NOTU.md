@@ -1,13 +1,18 @@
 # event360 UZ · Devir notu
 
-## Güncel durum (UZ-v36 · 22.12.2026)
+## Güncel durum (UZ-v37 · 25.12.2026)
+- UZ-v37 (`giris-kaldir/`): giriş ekranı ve ekip parolası kaldırıldı (kullanıcı 25.12.2026'da kartta "Canlı platformdan da kaldır" seçti). Platform doğrudan açılır; `localStorage['e360uz-g']` kullanılmaz. Geri eklemek için `giris/` parçaları yerinde durur. Güncel dosya `event360-uz-v37.html`, önceki kaynak `kaynak/uz.src.UZ-v36.html`.
+- v37 25.12.2026'da kullanıcı onayıyla, PR açılmadan GitHub `main` dalına gönderildi. Depo ve Vercel adresi herkese açık olduğu için platform artık linki bilen herkese açılır.
+- Hazır bekleyen tasarım: `cember/` Organizasyon çemberi (#uz-cember, dönen görsel menü); ana kaynağa uygulanmadı, kullanıcı kararı bekliyor.
+
+## Önceki durum (UZ-v36 · 22.12.2026)
 - UZ-v36 (`veri/`): örnek otel, restoran, salon, tren saati, giriş ücreti ve acil numaraların yerine açık kaynaklardan toplanan gerçek kayıtlar; 5 ekranda salt okunur rehber listeleri (80 firma, kuruluşlar, 2027 fuarları, 29 otel, 38 restoran, 32 salon, tren ve uçuş tarifesi, acil ve temsilcilikler). Fiyat, kapasite, blok oda, ekip ve katılımcı adları örnek kalır; kişi verisi yoktur. Ayrıntı `veri/BENIOKU.md`. Güncel dosya `event360-uz-v36.html`, önceki kaynak `kaynak/uz.src.UZ-v35.html`. Rehber kartına derin link: `#uz-evren~rehber-firma` (otel, rest, salon, tren, ucus, acil, kurum, fuar).
 - v36 22.12.2026'da kullanıcı onayıyla, PR açılmadan GitHub `main` dalına gönderildi.
 
 ## Önceki durum (UZ-v35 · 07.12.2026)
 - Yayın (sürümler aynı adreste): https://claude.ai/artifact/U8g2RTYZf2k4CmZxa5LgjS (ekran için `#uz-ana`, `#uz-kiosk` gibi rota eklenir; 31 ekran, liste kaynakta `ROUTES`).
 - Güncel dosya: `event360-uz-v35.html`. Kaynak: `kaynak/uz.src.html` + `kaynak/ikonlar.json`; `python3 -I kaynak/build.py` → `event360-uz-<sürüm>.html`. Önceki kaynaklar `kaynak/uz.src.UZ-vN.html`.
-- Giriş: ekran içi ekip parolası (UZ-v34). Parola kullanıcıdadır; kodda yalnız SHA-256 özeti durur (`giris/`). Test ve ekran resmi için `localStorage['e360uz-g']` anahtarına o özet yazılır (`tarama/test/probe.js` bunu yapar).
+- Giriş (UZ-v34 ile UZ-v36 arası; UZ-v37'de kaldırıldı): ekran içi ekip parolası. Parola kullanıcıdadır; kodda yalnız SHA-256 özeti durur (`giris/`). Test ve ekran resmi için `localStorage['e360uz-g']` anahtarına o özet yazılır (`tarama/test/probe.js` bunu yapar).
 - Her konu kendi klasöründe yama olarak durur (`tutarlilik/`, `eslestirme/`, `simulasyon/`, `giris/`, `tarama/` …); her klasörde BENIOKU.md var.
 - UZ-v35 (`tarama/`): tüm ekranların taranıp düzeltilmesi. Çizim hatasında hata kartı, etkinlik silmede bağlı kayıtların temizliği ve geri alma, sayı sınırları, HTML temizliği, kiosk/mekân sonrası çökme, ana sayfa düzeni, boş alanlar, telefon taşmaları, dil boşlukları. Test betikleri `tarama/test/`.
 - Bekleyen: `sade/` yaması (sol menü 9 satır) kullanıcı onayı bekliyor. Hukuki görüş açık; yalnız örnek veri.
