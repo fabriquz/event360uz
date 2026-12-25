@@ -1,9 +1,13 @@
 # event360 UZ · Devir notu
 
-## Güncel durum (UZ-v37 · 25.12.2026)
+## Güncel durum (UZ-v38 · 25.12.2026)
+- UZ-v38 (`cember/`): yeni ekran Organizasyon çemberi (`#uz-cember`). Ortada etkinlik mekânı, çevresinde dönen altı iş başlığı; solda etkinlik kartı, sağda kutucuklar ve adımlar. Menüde Ana sayfa'nın altında, ayrı ekran (32 ekran). Adım durumu örnektir (etkinlik aşamasından hesaplanır); gerçek kayıtlara bağlamak açık iştir. Ayrıntı `cember/BENIOKU.md`. Güncel dosya `event360-uz-v38.html`, önceki kaynak `kaynak/uz.src.UZ-v37.html`.
+- v38 25.12.2026'da kullanıcının "vercele koy" sözüyle, PR açılmadan GitHub `main` dalına gönderildi.
+- Vercel adresi: kullanıcı adın org360 olmasını istedi; `org360.vercel.app` başka bir Vercel ekibinde olduğu için alınamadı, yerine hangi adın ekleneceği kullanıcıya soruldu (cevap bekliyor). Site `event360uz.vercel.app` adresinde.
+
+## Önceki durum (UZ-v37 · 25.12.2026)
 - UZ-v37 (`giris-kaldir/`): giriş ekranı ve ekip parolası kaldırıldı (kullanıcı 25.12.2026'da kartta "Canlı platformdan da kaldır" seçti). Platform doğrudan açılır; `localStorage['e360uz-g']` kullanılmaz. Geri eklemek için `giris/` parçaları yerinde durur. Güncel dosya `event360-uz-v37.html`, önceki kaynak `kaynak/uz.src.UZ-v36.html`.
 - v37 25.12.2026'da kullanıcı onayıyla, PR açılmadan GitHub `main` dalına gönderildi. Depo ve Vercel adresi herkese açık olduğu için platform artık linki bilen herkese açılır.
-- Hazır bekleyen tasarım: `cember/` Organizasyon çemberi (#uz-cember, dönen görsel menü); ana kaynağa uygulanmadı, kullanıcı kararı bekliyor.
 
 ## Önceki durum (UZ-v36 · 22.12.2026)
 - UZ-v36 (`veri/`): örnek otel, restoran, salon, tren saati, giriş ücreti ve acil numaraların yerine açık kaynaklardan toplanan gerçek kayıtlar; 5 ekranda salt okunur rehber listeleri (80 firma, kuruluşlar, 2027 fuarları, 29 otel, 38 restoran, 32 salon, tren ve uçuş tarifesi, acil ve temsilcilikler). Fiyat, kapasite, blok oda, ekip ve katılımcı adları örnek kalır; kişi verisi yoktur. Ayrıntı `veri/BENIOKU.md`. Güncel dosya `event360-uz-v36.html`, önceki kaynak `kaynak/uz.src.UZ-v35.html`. Rehber kartına derin link: `#uz-evren~rehber-firma` (otel, rest, salon, tren, ucus, acil, kurum, fuar).
