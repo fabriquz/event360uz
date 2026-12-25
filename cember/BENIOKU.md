@@ -1,4 +1,4 @@
-# Organizasyon çemberi (#uz-cember) · UZ-v38 (25.12.2026) ile ana kaynakta
+# Organizasyon çemberi (#uz-cember) · UZ-v38 ile ana kaynakta, UZ-v39 ile kompakt düzen ve simülasyon (25.12.2026)
 
 Kullanıcının isteği: mevcut tasarım görsel olsun; menü bir organizasyonun etrafında dönsün. Ortada organizasyon mekânı, solda etkinlik kartı, sağda kutucuklar; gerekenler seçilir, adımlar sırayla bitirilir.
 
@@ -19,3 +19,13 @@ Kullanıcının isteği: mevcut tasarım görsel olsun; menü bir organizasyonun
 - **Adım durumu örnektir:** etkinliğin aşamasından (`e.st`) hesaplanır, kullanıcı işaretledikçe `CMOV` ile değişir. Gerçek kayıtlara (teklif onayı, kioska aktarım, eşleştirme sayısı gibi) bağlamak açık iştir.
 - `render` sarılır (`cmAfter`): `body.cm-on` sınıfı ve halkanın dönüşü. Veri öznitelikleri `data-cm…`; `data-cmr` kaynakta başka iş için kullanılıyor, kullanılmamalı. Sınıf adlarında `.c`, `.tb` gibi genel adlar kaynakla çakışır; hepsi `cm-` önekli.
 - Denendi: 32 ekran × 4 dil × 8 rol hatasız; çemberde 360–1920 px arası 7 genişlik × 4 dilde yana taşma yok; koyu tema; tıklama, klavye (Enter), geri al, etkinlik değiştirme.
+
+## UZ-v39 (25.12.2026): kompakt düzen, simülasyon, üst çubuk
+Kullanıcının sözleri: "ortadaki menü bir etkinliğin simülasyonu olmalı", "dil bölümü tek butonla halledilir", "en üstteki soru işareti ne", "menü neden orada açılıyor", "yazılar okunmuyor ekran kötü" (koyu temada Yeni etkinlik penceresi), "her tarafı sade kompakt fonksiyonel bir ekrana dönüştür".
+- Uygulama: `python3 -I cember-v39.py KAYNAK(UZ-v38) CIKTI`. `eski-v38/` içindeki eski `cember.css` ve `cember.js` kaynakta tam eşleşmeyle bulunur, yenileriyle değişir; `ust-cubuk.css` ve `ust-cubuk.js` eklenir. `build.py` ve `cember-yamasi.py` artık yalnız UZ-v37 kaynağı için geçerlidir.
+- **Simülasyon:** başlıktaki "Simülasyonu başlat" etkinliği ilk adımdan son adıma oynatır: halka döner, mekân bölgeleri dolar, yüzde ve aşama ilerler. Duraklat, baştan başlat, çubuğa tıklayıp ileri geri git (klavyede ok tuşları), hız 1×, 2×, 4×, Bitir. Durum `cmSimI` sayısından hesaplanır (`cmDone` içinde); kayıtlar, `CMOV` ve etkinliğin aşaması değişmez. Simülasyonda adım işaretleme ve kutucuk ekleme kapalıdır. Başka ekrana geçince ya da etkinlik değişince biter. Açık pencere, dil menüsü ya da seçim kutusu varken bekler.
+- **Kompakt düzen:** sol 240 px, sağ 336 px; açıklama paragrafları ve renk açıklaması kalktı (ipucu olarak duruyor); 1440×700 ekrana kaydırmadan sığar. Düzen ekran genişliğine değil boş alana bakar (`@container`).
+- **Sol menü:** 1360 px ve üstünde her ekrandaki yerinde durur; Menü düğmesi gizler ya da gösterir (`localStorage['e360uz-cmsb']`). Daha dar ekranda çekmece olarak açılır.
+- **Üst çubuk (her ekranda):** dil tek düğme (TR ▾, dört dil açılır listede); ? düğmesinde "Rehber" yazısı; çember ekranında ? beş adımlık kısa kullanımı gösterir.
+- **Pencereler (.doc):** her temada beyaz kâğıttır; içindeki alanlar artık açık renk değişkenlerini kullanır (koyu temada koyu zemine koyu yazı hatası giderildi). Yeni etkinlik penceresinde alanlar üstten hizalı, tarih gün, ay, yıl, süre sırasında.
+- Denendi: 32 ekran × 4 dil × 8 rol hatasız; 360–1920 px arası 7 genişlik × 4 dilde taşma ve kesilme yok; simülasyon (başlat, hız, duraklat, çubuk, klavye, son, bitir, ekran değişimi); dil menüsü (tıkla, Esc); menü gizle ve göster; koyu tema; telefon.

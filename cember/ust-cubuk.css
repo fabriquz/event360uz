@@ -1,0 +1,17 @@
+/* ---------- üst çubuk: dil tek düğme, ? düğmesinde "Rehber" yazısı; pencereler koyu temada da açık renkli ---------- */
+.lang{position:relative;overflow:visible;border:0;background:none}
+.lang .lgb{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:6px 7px 6px 11px;font-weight:700;font-size:.78rem;color:var(--ink);cursor:pointer}
+.lang .lgb .ik{width:14px;height:14px;color:var(--mut);transition:transform .18s}.lang .lgb[aria-expanded="true"] .ik{transform:rotate(180deg)}
+.lang .lgb:hover,.lang .lgb:focus-visible{border-color:var(--rc);outline:none}
+.lgm{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:156px;background:var(--card);border:1px solid var(--line);border-radius:11px;box-shadow:var(--sh2);padding:4px;display:grid}
+.lgm[hidden]{display:none}
+.lang .lgm button{display:flex;gap:9px;align-items:center;text-align:left;padding:7px 9px;border-radius:8px;font-weight:600;font-size:.82rem;color:var(--ink)}
+.lang .lgm button b{font-family:var(--f-m);font-size:.7rem;font-weight:600;color:var(--mut);width:20px}
+.lang .lgm button:hover,.lang .lgm button:focus-visible{background:var(--soft);outline:none}
+.lang .lgm button.on{background:var(--soft);color:var(--rc)}
+.hlp{width:auto;min-width:32px;height:32px;padding:0 12px 0 10px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.hlp span{font:700 .78rem var(--f-d);color:var(--ink)}.hlp:hover span,.hlp:focus-visible span{color:#fff}
+@media (max-width:560px){.hlp{width:28px;min-width:28px;height:28px;padding:0}.hlp span{display:none}}
+/* pencere (.doc) her temada beyaz kâğıttır: içindeki alanlar da açık renkleri kullanır, yazı koyu zeminde kaybolmaz */
+.doc{--bg:#f3f7fc;--bg2:#fbfdff;--card:#ffffff;--ink:#0b2545;--ink2:#33465c;--mut:#5f7186;--line:#e2eaf3;--line2:#edf2f8;--rc:#2b8fb8;--rc2:#1f6fc5;--soft:#e8f4fa;--ok:#139a83;--okb:#e3f5f1;--wr:#c27a12;--wrb:#fdf3e2;--bad:#c4473a;--badb:#fcebe8;color-scheme:light}
+.evd{display:grid;grid-template-columns:1fr 1fr;gap:6px}.evd .dd{width:100%}
