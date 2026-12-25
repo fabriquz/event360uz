@@ -1,8 +1,11 @@
 # event360 UZ · Devir notu
 
-## Güncel durum (UZ-v39 · 25.12.2026)
+## Güncel durum (UZ-v40 · 25.12.2026)
+- UZ-v40 (`cember/cember-v40.py`): Organizasyon çemberi sadeleşti: üst şerit, mekân ve adı üstünde yazan tek halka, sağda kutucuklar ve adımlar. Kullanıcı sade, kompakt, fonksiyonel ekran istiyor; koyu tema ve dar pencere (Claude paneli, yaklaşık 970×594) ile bakıyor. Güncel dosya `event360-uz-v40.html`, önceki kaynak `kaynak/uz.src.UZ-v39.html`.
+- v39 ve v40 Claude'daki platformda; GitHub `main` (Vercel) için kullanıcı onayı bekliyor. Vercel'de UZ-v38 var.
+
+## Önceki durum (UZ-v39 · 25.12.2026)
 - UZ-v39 (`cember/cember-v39.py`): Organizasyon çemberi sade ve kompakt düzene geçti; ortadaki mekân etkinliğin simülasyonunu oynatır (başlat, duraklat, hız; kayıt değişmez). Sol menü yerinde durur. Üst çubukta dil tek düğme, ? düğmesinde "Rehber" yazısı. Koyu temada pencerelerdeki okunmayan yazılar düzeldi. Ayrıntı `cember/BENIOKU.md`. Güncel dosya `event360-uz-v39.html`, önceki kaynak `kaynak/uz.src.UZ-v38.html`.
-- v39 Claude'daki platformda güncel; GitHub `main` (Vercel) için kullanıcı onayı bekliyor. Vercel'de UZ-v38 var.
 
 ## Önceki durum (UZ-v38 · 25.12.2026)
 - UZ-v38 (`cember/`): yeni ekran Organizasyon çemberi (`#uz-cember`). Ortada etkinlik mekânı, çevresinde dönen altı iş başlığı; solda etkinlik kartı, sağda kutucuklar ve adımlar. Menüde Ana sayfa'nın altında, ayrı ekran (32 ekran). Adım durumu örnektir (etkinlik aşamasından hesaplanır); gerçek kayıtlara bağlamak açık iştir. Ayrıntı `cember/BENIOKU.md`. Güncel dosya `event360-uz-v38.html`, önceki kaynak `kaynak/uz.src.UZ-v37.html`.

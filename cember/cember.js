@@ -151,46 +151,33 @@ function vCember(){
  if(!CMS_[cmMod]||!P.some(p=>p.mods.includes(cmMod)))cmMod=cur?cur.k:P[0].mods[0];
  if(!P.some(p=>p.g===cmPh))cmPh=cmPhOf(P,cmMod);
  const ai=P.findIndex(p=>p.g===cmPh),seg=360/n,ph=P[ai];
- /* dönüş: seçili başlık sağa (panelin yanına) gelir; en kısa yoldan döner */
- let tg=-ai*seg;if(cmRot===null){cmRot=tg;cmShown=tg-seg*.6}else{const d=((tg-cmRot)%360+540)%360-180;cmRot+=d}
+ /* dönüş: seçili başlık üste gelir; en kısa yoldan döner */
+ let tg=-90-ai*seg;if(cmRot===null){cmRot=tg;cmShown=tg-seg*.6}else{const d=((tg-cmRot)%360+540)%360-180;cmRot+=d}
  const rs=cmShown===null?cmRot:cmShown;
  const tot=P.map(p=>{let a=0,d=0,sel=0;p.mods.forEach(k=>{if(!cmNeed(e,k))return;const s=cmStat(e,k);a+=s.n;d+=s.d;sel++});return {a,d,sel}});
  const A=tot.reduce((x,y)=>x+y.a,0),Dn=tot.reduce((x,y)=>x+y.d,0),pct=A?Math.round(Dn/A*100):0,phd=tot.filter(x=>x.a&&x.a===x.d).length;
  const seq=cmSeq(e,P),si=seq.indexOf(cmMod);
- /* halka */
- let ring='';
- P.forEach((p,pi)=>{const c=pi*seg,sp=seg-9,a0=c-sp/2,ms=p.mods.filter(k=>cmNeed(e,k)),units=ms.reduce((a,k)=>a+CMS_[k][2].length,0)+.7*Math.max(0,ms.length-1),u=units?sp/units:sp;
-  ring+=`<g class="${cmGi(p.g)} ${p.g===cmPh?'act':''}"><path class="cm-arc0" d="${cmArc(257,a0,a0+sp)}"/>${tot[pi].d?`<path class="cm-arc1" d="${cmArc(257,a0,a0+sp*tot[pi].d/Math.max(1,tot[pi].a))}"/>`:''}`;
-  let pos=0;ms.forEach(k=>{const st=CMS_[k][2],b0=a0+pos*u,b1=a0+(pos+st.length)*u,act=k===cmMod;let firstU=true;
-   ring+=`<g class="cm-tk ${act?'act':''}" data-cmm="${k}"><title>${cmEsc(t(k))}</title><path class="cm-hit" d="${cmArc(238,b0,b1)}"/>`;
-   st.forEach((_,i)=>{const a=a0+(pos+i+.5)*u,dn=cmDone(e,k,i),isC=cur&&cur.k===k&&cur.i===i,cl=dn?'kd':(isC||(firstU&&i>0))?'kw':'';if(!dn)firstU=false;
-    const p1=cmPol(226,a),p2=cmPol(act?250:245,a);ring+=`<path class="kt ${cl} ${isC?'kc':''}" d="M${p1[0]} ${p1[1]}L${p2[0]} ${p2[1]}"/>`;
-    if(isC){const q=cmPol(267,a);ring+=`<circle class="cm-pin" cx="${q[0]}" cy="${q[1]}" r="5"/>`}});
-   ring+='</g>';pos+=st.length+.7})
-  ring+='</g>'});
- /* başlık durakları */
- const stn=P.map((p,pi)=>{const a=pi*seg,fin=((a+cmRot)%360+360)%360,up=Math.sin(fin*Math.PI/180)<-.2,ln=cmWrap(t(p.g)),w=Math.max(58,Math.max(...ln.map(x=>x.length))*7.5+20),h=ln.length*15+24,y0=up?-33-h:33,act=p.g===cmPh,dn=tot[pi].a&&tot[pi].a===tot[pi].d;
-  return `<g class="cm-stn ${cmGi(p.g)} ${act?'act':''} ${dn?'dn':''}" data-cma="${a}" data-cmp="${p.g}" role="button" tabindex="0" aria-label="${cmEsc(p.L+' · '+t(p.g)+' · '+tot[pi].d+'/'+tot[pi].a)}" aria-pressed="${act}" style="transform:translate(355px,372px) rotate(${a+rs}deg) translate(306px,0) rotate(${-(a+rs)}deg)">
-   <rect class="ht" x="-22" y="${up?-36:20}" width="44" height="16"/><rect class="lb" x="${-w/2}" y="${y0}" width="${w}" height="${h}" rx="9"/>${ln.map((x,i)=>`<text class="l1" x="0" y="${y0+17+i*15}">${cmEsc(x)}</text>`).join('')}<text class="l2" x="0" y="${y0+h-8}">${tot[pi].d}/${tot[pi].a}</text>
-   <g class="in"><circle class="bg" r="26"/>${cmI((ROUTES.find(z=>z[0]===p.mods[0])||[])[1]||'gorev',-11,-11,22)}<circle class="bd" cx="19" cy="-19" r="9.5"/><text class="bt" x="19" y="-15.4">${p.L}</text></g></g>`}).join('');
- /* sol: etkinlik kartı */
- const stN=ST[L].length,money=mOK(),stI=cmSimOn?cmSimSt(seq):e.st,org=(SRC[e.src]||SRC.self)[L]+(e.org&&e.org!=='—'?': '+cmEsc(e.org):'');
- const left=`<div class="cm-l">
-  <div class="cmc cm-ev"><label class="cm-lb" for="cmEvSel">${t('cm_evc')}</label>
-   <select id="cmEvSel" data-cmev="1" style="width:100%" aria-label="${t('cm_evc')}">${EV.map(x=>`<option value="${x.id}" ${x.id===e.id?'selected':''}>${cmEsc(x.n)}</option>`).join('')}</select>
-   <div class="cm-ty">${evTy(e)}</div>
-   <p class="cm-wh">${evWhen(e)}</p>
-   <p class="cm-or" title="${org}">${org}</p>
-   <div class="cm-stg" role="img" aria-label="${t('cm_stage')}: ${ST[L][stI]} · ${stI+1}/${stN}">${ST[L].map((x,i)=>`<i class="${i<stI?'is-d':i===stI?'is-n':''}" title="${x}"></i>`).join('')}</div>
-   <p class="cm-sn"><b>${ST[L][stI]}</b><span>${t('cm_stage')} ${stI+1}/${stN}</span></p>
-   <div class="cm-n3"><div><small>${t('participants')}</small><b>${e.tr}</b></div><div><small>${t('buyers')}</small><b>${e.uz}</b></div><div><small>${t('meets')}</small><b>${e.m}</b></div></div>
-   ${money&&e.inc?`<div class="cm-n3 cm-m3"><div><small>${t('income')}</small><b>${fmt(e.inc)}</b></div><div><small>${D.cost.tr==='Gider'?t('cost'):T4('Gider','Xarajat','Расход','Cost')[L]}</small><b>${fmt(cst(e))}</b></div>${isBoss()?`<div><small>${t('profit')}</small><b class="pos">${fmtK(e.inc-cst(e))}</b></div>`:''}</div>`:''}
-   <div class="cm-ea"><a class="btn" href="#uz-etkinlik">${ik('etkinlik','ik-16')}${t('cm_open')}</a><button class="btn" type="button" data-evnew="1">${ik('plus','ik-16')}${t('newev')}</button></div>
-  </div>
-  <div class="cmc cm-pc ${pct===100?'all':''}" title="${cmEsc(t(cmSimOn?'cm_simn':'cm_note'))}"><div class="cm-pr"><b>${cmPct(pct)}</b><span>${pct===100?t('cm_all'):t('cm_ready')}<br>${Dn}/${A} ${t('cm_steps')}</span></div>
-   <div class="cm-pb">${P.map((p,pi)=>`<button type="button" class="${cmGi(p.g)} ${p.g===cmPh?'act':''}" data-cmp="${p.g}" title="${cmEsc(p.L+' · '+t(p.g)+' · '+tot[pi].d+'/'+tot[pi].a)}" aria-label="${cmEsc(p.L+' · '+t(p.g)+' · '+tot[pi].d+'/'+tot[pi].a)}"><i style="width:${tot[pi].a?Math.round(tot[pi].d/tot[pi].a*100):0}%"></i></button>`).join('')}</div></div>
-  ${cur?`<div class="cmc cm-nx ${cmGi(cmPhOf(P,cur.k))}"><span class="cm-ib">${ik(cmIcon(cur.k),'ik-16')}</span><div class="cm-nxt"><small>${t('cm_now')}</small><b>${cmEsc(CMS_[cur.k][2][cur.i][L])}</b><span>${cmEsc(t(cur.k))}</span></div><button class="cm-go" type="button" data-cmnow="1" aria-label="${t('cm_goto')}" title="${t('cm_goto')}">${ik('arrow','ik-16')}</button></div>`:''}
- </div>`;
+ /* halka: her başlık adı üstünde yazan bir dilimdir; alt yarıdaki dilimin yazısı düz okunacak yönde çizilir */
+ const ring=P.map((p,pi)=>{const c=pi*seg,a0=c-seg/2+2,a1=c+seg/2-2,fr=tot[pi].a?tot[pi].d/tot[pi].a:0,act=p.g===cmPh,low=Math.sin((c+cmRot)*Math.PI/180)>.05,
+   q0=cmPol(low?243:233.5,low?a1:a0),q1=cmPol(low?243:233.5,low?a0:a1),r_=low?243:233.5,lb=t(p.g)+' · '+tot[pi].d+'/'+tot[pi].a;
+  return `<g class="cm-seg ${cmGi(p.g)} ${act?'act':''} ${fr===1?'dn':''}" data-cmp="${p.g}" role="button" tabindex="0" aria-pressed="${act}" aria-label="${cmEsc(p.L+' · '+lb)}"><title>${cmEsc(lb)}</title>
+   <path class="sg0" d="${cmArc(238,a0,a1)}"/>${fr?`<path class="sg1" d="${cmArc(251,a0,a0+(a1-a0)*fr)}"/>`:''}
+   <path id="cmtp${pi}" fill="none" d="M${q0[0]} ${q0[1]}A${r_} ${r_} 0 0 ${low?0:1} ${q1[0]} ${q1[1]}"/><text class="sgt"><textPath href="#cmtp${pi}" startOffset="50%">${cmEsc(t(p.g))}<tspan class="sgn" dx="7">${tot[pi].d}/${tot[pi].a}</tspan></textPath></text></g>`}).join('');
+ /* üst şerit: etkinlik, aşama, hazır yüzdesi, düğmeler */
+ const stN=ST[L].length,stI=cmSimOn?cmSimSt(seq):e.st;
+ const simc=cmSimOn?`<div class="cm-sim" role="group" aria-label="${t('cm_simt')}"><span class="cm-simt"><i></i>${t('cm_simt')}</span>
+   <button type="button" class="cm-sb" data-cmsim="toggle" aria-label="${t(cmSimPlay?'cm_pause':'cm_play')}" title="${t(cmSimPlay?'cm_pause':'cm_play')}">${ik(cmSimPlay?'cmpause':'cmplay','ik-16')}</button>
+   <button type="button" class="cm-sb" data-cmsim="rst" aria-label="${t('cm_rst')}" title="${t('cm_rst')}">${ik('refresh','ik-16')}</button>
+   <div class="cm-sbar" data-cmsimbar="1" role="slider" tabindex="0" aria-label="${t('cm_simt')}" aria-valuemin="0" aria-valuemax="${cmSN}" aria-valuenow="${cmSimI}" title="${cmSimI}/${cmSN}"><i style="width:${cmSN?cmSimI/cmSN*100:0}%"></i></div>
+   <button type="button" class="cm-sb tx" data-cmsim="spd" aria-label="${t('cm_spd')} ${cmSimSp}×" title="${t('cm_spd')}">${cmSimSp}×</button>
+   <button type="button" class="btn" data-cmsim="end">${ik('x','ik-16')}${t('cm_end')}</button></div>`
+  :`<div class="cm-tac"><button type="button" class="btn p" data-cmsim="start" title="${cmEsc(t('cm_simn'))}">${ik('cmplay','ik-16')}${t('cm_simt')}</button><a class="btn" href="#uz-etkinlik">${ik('etkinlik','ik-16')}${t('cm_open')}</a><button class="btn cm-ic" type="button" data-evnew="1" aria-label="${t('newev')}" title="${t('newev')}">${ik('plus','ik-16')}</button></div>`;
+ const top=`<div class="cmc cm-top">
+  <div class="cm-tev"><select id="cmEvSel" data-cmev="1" style="width:100%" aria-label="${t('cm_evc')}">${EV.map(x=>`<option value="${x.id}" ${x.id===e.id?'selected':''}>${cmEsc(x.n)}</option>`).join('')}</select></div>
+  <div class="cm-tin"><b>${evWhen(e)}</b><span>${ST[L][stI]} · ${t('cm_stage')} ${stI+1}/${stN}</span></div>
+  <div class="cm-tpc ${pct===100?'all':''}" title="${cmEsc(t(cmSimOn?'cm_simn':'cm_note'))}"><b>${cmPct(pct)}</b><div><span>${pct===100?t('cm_all'):Dn+'/'+A+' '+t('cm_steps')}</span>
+   <div class="cm-pb">${P.map((p,pi)=>`<button type="button" class="${cmGi(p.g)} ${p.g===cmPh?'act':''}" data-cmp="${p.g}" title="${cmEsc(p.L+' · '+t(p.g)+' · '+tot[pi].d+'/'+tot[pi].a)}" aria-label="${cmEsc(p.L+' · '+t(p.g)+' · '+tot[pi].d+'/'+tot[pi].a)}"><i style="width:${tot[pi].a?Math.round(tot[pi].d/tot[pi].a*100):0}%"></i></button>`).join('')}</div></div></div>
+  ${simc}</div>`;
  /* sağ: kutucuklar + adımlar */
  const nd=cmNeed(e,cmMod),ms=cmStat(e,cmMod),mi=ph.mods.indexOf(cmMod),can=canR(ROLE,cmMod),ed=cmCanEdit();
  const tiles=ph.mods.map((k,i)=>{const on=cmNeed(e,k),s=cmStat(e,k);
@@ -202,37 +189,24 @@ function vCember(){
   return `<li class="${dn?'is-d':isC?'is-c':''}"><button type="button" data-cms="${cmMod}|${i}" aria-pressed="${!!dn}" ${nd&&can&&!cmSimOn?'':'disabled'}><span class="cm-ck">${dn?ik('pck','ik-16'):i+1}</span><span class="cm-tx">${cmEsc(x[L])}</span><em>${dn?t('cm_s2'):isC?t('cm_s1'):''}</em></button></li>`}).join('');
  const right=`<div class="cmc cm-r ${cmGi(ph.g)}">
   <div class="cm-rh"><span class="cm-ib">${ik((ROUTES.find(z=>z[0]===ph.mods[0])||[])[1]||'gorev','ik-16')}</span>
-   <div class="cm-rt"><small>${t('cm_ph')} ${ph.L} · ${ai+1} / ${n}</small><h2>${t(ph.g)}</h2></div>
+   <div class="cm-rt"><h2>${t(ph.g)}</h2></div>
    <span class="cm-rc" title="${ph.mods.length} ${t('cm_box')} · ${tot[ai].sel} ${t('cm_sel')}">${tot[ai].d}/${tot[ai].a}</span></div>
   <div class="cm-rbar"><i style="width:${tot[ai].a?Math.round(tot[ai].d/tot[ai].a*100):0}%"></i></div>
   <div class="cm-tiles" title="${cmEsc(t('cm_hint'))}">${tiles}</div>
   <div class="cm-sc ${nd?'':'off'}">
-   <div class="cm-sh"><span class="cm-ib">${ik(cmIcon(cmMod),'ik-16')}</span><div><small>${ph.L}${mi+1} · ${t(ph.g)}</small><h3>${cmEsc(t(cmMod))}</h3></div>
-    <span class="cm-lt s${nd?ms.s:0}" title="${nd?t('cm_s'+ms.s):t('cm_off')}"><i></i><i></i><i></i></span></div>
+   <div class="cm-sh"><span class="cm-ib">${ik(cmIcon(cmMod),'ik-16')}</span><h3>${cmEsc(t(cmMod))}</h3><span class="cm-rc">${nd?ms.d+'/'+ms.n:''}</span></div>
    ${nd?'':`<p class="cm-offn">${t('cm_off')}</p>`}
    <ol class="cm-sl">${steps}</ol>
    <div class="cm-sa">${nd?(can?`<a class="btn p" href="#${cmMod}">${ik('arrow','ik-16')}${t('cm_scr')}</a>`:`<a class="btn" href="#${cmMod}">${t('cm_scr')}</a>`):(ed?`<button class="btn p" type="button" data-cmt="${cmMod}">${ik('plus','ik-16')}${t('cm_add')}</button>`:'')}
     ${nd?(cmOpt(cmMod)?(ed?`<button class="btn cm-rm" type="button" data-cmt="${cmMod}">${ik('x','ik-16')}${t('cm_rem')}</button>`:''):`<span class="cm-rq">${ik('lock','ik-16')}${t('cm_req')}</span>`):''}</div>
   </div>
-  <div class="cm-nv"><button class="btn" type="button" data-cmgo="-1" ${si<=0?'disabled':''}>${ik('back','ik-16')}${t('cm_prev')}</button><span>${si<0?'–':si+1} / ${seq.length}</span><button class="btn p" type="button" data-cmgo="1" ${si>=seq.length-1?'disabled':''}>${t('cm_next')}${ik('arrow','ik-16')}</button></div>
+  <div class="cm-nv"><button class="btn" type="button" data-cmgo="-1" ${si<=0?'disabled':''}>${ik('back','ik-16')}${t('cm_prev')}</button>${cur?`<button class="btn cm-nowb" type="button" data-cmnow="1" title="${cmEsc(CMS_[cur.k][2][cur.i][L])}">${t('cm_now')}</button>`:''}<button class="btn p" type="button" data-cmgo="1" ${si>=seq.length-1?'disabled':''}>${t('cm_next')}${ik('arrow','ik-16')}</button></div>
  </div>`;
- const capT=cmSimOn&&cur&&cur.k===cmMod?CMS_[cur.k][2][cur.i][L]:t(cmMod);
- const cap=`<div class="cm-cap ${cmGi(ph.g)}"><span class="cm-lt s${nd?ms.s:0}"><i></i><i></i><i></i></span><b>${ph.L}${mi+1}</b><span>${cmEsc(capT)}</span></div>`;
- /* simülasyon düğmeleri */
- const sim=`<div class="cm-sim ${cmSimOn?'on':''}" role="group" aria-label="${t('cm_simt')}">${cmSimOn?`<span class="cm-simt"><i></i>${t('cm_simt')}</span>
-   <button type="button" class="cm-sb" data-cmsim="toggle" aria-label="${t(cmSimPlay?'cm_pause':'cm_play')}" title="${t(cmSimPlay?'cm_pause':'cm_play')}">${ik(cmSimPlay?'cmpause':'cmplay','ik-16')}</button>
-   <button type="button" class="cm-sb" data-cmsim="rst" aria-label="${t('cm_rst')}" title="${t('cm_rst')}">${ik('refresh','ik-16')}</button>
-   <div class="cm-sbar" data-cmsimbar="1" role="slider" tabindex="0" aria-label="${t('cm_simt')}" aria-valuemin="0" aria-valuemax="${cmSN}" aria-valuenow="${cmSimI}" title="${cmSimI}/${cmSN}"><i style="width:${cmSN?cmSimI/cmSN*100:0}%"></i></div>
-   <span class="cm-sct">${cmSimI}/${cmSN}</span>
-   <button type="button" class="cm-sb tx" data-cmsim="spd" aria-label="${t('cm_spd')} ${cmSimSp}×" title="${t('cm_spd')}">${cmSimSp}×</button>
-   <button type="button" class="btn" data-cmsim="end">${ik('x','ik-16')}${t('cm_end')}</button>`:`<button type="button" class="btn p" data-cmsim="start" title="${cmEsc(t('cm_simn'))}">${ik('cmplay','ik-16')}${t('cm_sim')}</button>`}</div>`;
- return `<div class="cm ${cmSimOn?'sim':''}">
-  <div class="cm-hd"><div class="ph"><div class="bx">${ik('cember')}</div><div><h1>${t('uz-cember')}</h1><p class="cm-sub">${cmSimOn?t('cm_simn'):Dn+'/'+A+' '+t('cm_done')+' · '+phd+'/'+n+' '+t('cm_ph').toLowerCase()}</p></div></div>${sim}</div>
-  <div class="cm-g">${left}
-   <div class="cm-c"><svg class="cm-svg" viewBox="0 0 710 744" role="group" aria-label="${t('uz-cember')}"><defs><clipPath id="cmclip"><circle r="214"/></clipPath></defs>
-    <g class="cm-ring" style="transform:translate(355px,372px) rotate(${rs}deg)">${ring}</g>
-    <g transform="translate(355 372)" aria-label="${t('cm_venue')}">${cmVenue(e,P)}</g>
-    ${stn}</svg>${cap}</div>
+ return `<div class="cm ${cmSimOn?'sim':''}">${top}
+  <div class="cm-g">
+   <div class="cm-c"><svg class="cm-svg" viewBox="0 0 540 540" role="group" aria-label="${t('uz-cember')}"><defs><clipPath id="cmclip"><circle r="214"/></clipPath></defs>
+    <g class="cm-ring" style="transform:translate(270px,270px) rotate(${rs}deg)">${ring}</g>
+    <g transform="translate(270 270)" aria-label="${t('cm_venue')}">${cmVenue(e,P)}</g></svg></div>
    ${right}</div></div>`}
 V['uz-cember']=vCember;
 
@@ -251,8 +225,7 @@ function cmSimTick(){if(CUR!=='uz-cember'||!cmSimOn||!cmSimPlay){cmSimPlay=false
 function cmSimEnd(){cmSimOn=false;cmSimPlay=false;cmSimClock();cmEvSeen=''}
 function cmAfter(){const on=CUR==='uz-cember';cmSb();if(!on){if(cmSimOn)cmSimEnd();cmShown=null;if(cmRot!==null)cmShown=cmRot;return}
  if(cmShown===cmRot)return;const tg=cmRot;cmShown=tg;
- const go=()=>{const r=document.querySelector('.cm-ring');if(!r)return;r.style.transform=`translate(355px,372px) rotate(${tg}deg)`;
-  document.querySelectorAll('.cm-stn').forEach(s=>{const a=+s.dataset.cma;s.style.transform=`translate(355px,372px) rotate(${a+tg}deg) translate(306px,0) rotate(${-(a+tg)}deg)`})};
+ const go=()=>{const r=document.querySelector('.cm-ring');if(!r)return;r.style.transform=`translate(270px,270px) rotate(${tg}deg)`};
  requestAnimationFrame(()=>requestAnimationFrame(go))}
 render=(o=>function(){o.apply(this,arguments);try{cmAfter()}catch(x){console.error('[event360 UZ] cember',x)}})(render);
 
@@ -284,6 +257,7 @@ document.addEventListener('click',ev_=>{if(CUR!=='uz-cember'||!ev_.target.closes
  if(el&&el.closest('#pg')){if(el.disabled)return;ev_.stopPropagation();cmAct(el);return}
  const sb=document.getElementById('sb');if(sb.classList.contains('open')&&!ev_.target.closest('#sb,#mb'))sb.classList.remove('open')},true);
 document.addEventListener('keydown',ev_=>{if(CUR!=='uz-cember')return;
+ if(ev_.key==='Escape'){const sb=document.getElementById('sb');if(sb.classList.contains('open')){sb.classList.remove('open');document.getElementById('mb').focus();return}}
  if(cmSimOn&&ev_.target.dataset&&ev_.target.dataset.cmsimbar){const st={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[ev_.key],v=ev_.key==='Home'?0:ev_.key==='End'?cmSN:st?cmSimI+st:null;if(v===null)return;ev_.preventDefault();cmSimI=Math.max(0,Math.min(cmSN,v));cmSimPlay=false;cmSimClock();cmSimFocus();cmRender('bar');return}
  if(ev_.key!=='Enter'&&ev_.key!==' ')return;const el=ev_.target;if(!el.matches||!el.matches('g[data-cmp],g[data-cmm]'))return;ev_.preventDefault();cmAct(el)});
 document.addEventListener('change',ev_=>{const el=ev_.target;if(!el.dataset||!el.dataset.cmev)return;ev_.stopPropagation();if(evHas(el.value)){if(cmSimOn)cmSimEnd();curEv=el.value;render()}},true);

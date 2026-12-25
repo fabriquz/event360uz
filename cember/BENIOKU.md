@@ -29,3 +29,12 @@ Kullanıcının sözleri: "ortadaki menü bir etkinliğin simülasyonu olmalı",
 - **Üst çubuk (her ekranda):** dil tek düğme (TR ▾, dört dil açılır listede); ? düğmesinde "Rehber" yazısı; çember ekranında ? beş adımlık kısa kullanımı gösterir.
 - **Pencereler (.doc):** her temada beyaz kâğıttır; içindeki alanlar artık açık renk değişkenlerini kullanır (koyu temada koyu zemine koyu yazı hatası giderildi). Yeni etkinlik penceresinde alanlar üstten hizalı, tarih gün, ay, yıl, süre sırasında.
 - Denendi: 32 ekran × 4 dil × 8 rol hatasız; 360–1920 px arası 7 genişlik × 4 dilde taşma ve kesilme yok; simülasyon (başlat, hız, duraklat, çubuk, klavye, son, bitir, ekran değişimi); dil menüsü (tıkla, Esc); menü gizle ve göster; koyu tema; telefon.
+
+## UZ-v40 (25.12.2026): sade düzen
+Kullanıcı v39'u Claude panelinde (dar pencere, koyu tema) görüp "bu derece karmaşık bir tasarım için çok çalıştın mı?" dedi; kartta "Mekân + tek halka + adımlar" seçti.
+- Uygulama: `python3 -I cember-v40.py KAYNAK(UZ-v39) CIKTI` (`eski-v39/` içindeki dosyalar kaynakta tam eşleşmeyle bulunur, yenileriyle değişir).
+- Ekran üç parça: **üst şerit** (etkinlik seçimi, şehir ve tarih, aşama, hazır yüzdesi, Simülasyon, Kartı aç, +), **mekân ve tek halka** (altı dilim, adı ve sayısı üstünde yazar; seçili dilim üste döner), **sağ panel** (kutucuklar, adımlar, Geri, Şimdiki adım, İleri).
+- Kalkanlar: sol sütundaki etkinlik kartı (katılımcı, alıcı, görüşme, gelir, gider, kâr artık yalnız Etkinlikler ekranında), adım çentikleri halkası, başlık durakları ve etiket kutuları, mekân altındaki yazı hapı, üç noktalı durum ışıkları, sayfa başlığı ve açıklama satırı.
+- Halka yazısı `textPath` ile çizilir; alt yarıdaki dilimin yolu ters yönde verilir ki yazı düz okunsun (`low`). Çizim alanı 540×540, mekân alanın %79'u.
+- Dar pencerede Menü çekmecesi açılınca arka plan kararır, Esc ya da dışarı tıklama kapatır.
+- Denendi: 32 ekran × 4 dil × 8 rol hatasız; 360–1920 px × 4 dilde taşma yok; 970×594 koyu (Claude paneli), 1440×700, 1440×900, telefon; simülasyon, dil menüsü, menü, koyu pencere.
